@@ -1,17 +1,11 @@
+# azure-pipelines.yml
+
 trigger:
 - main
 
 pool:
-  name: default  # Local agent pool
+  name: default # This tells the pipeline to use your local agent pool.
 
 steps:
 - script: echo "Hello! This job is running on my local machine."
-
 - script: echo "Pipeline executed successfully."
-
-# Copy files to local Deploy folder
-- powershell: |
-    $source = "$(Build.SourcesDirectory)"
-    $destination = "F:\Deploy"
-    Copy-Item -Path $source\* -Destination $destination -Recurse -Force
-  displayName: "Deploy files to F:\\Deploy"
