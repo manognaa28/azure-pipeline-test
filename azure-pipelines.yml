@@ -1,0 +1,11 @@
+# azure-pipelines.yml
+
+trigger:
+- main
+
+pool:
+  name: default # This tells the pipeline to use your local agent pool.
+
+steps:
+- script: echo "Hello! This job is running on my local machine."
+- script: echo "Pipeline executed successfully."
